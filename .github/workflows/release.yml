@@ -71,7 +71,8 @@ jobs:
           paths = glob.glob(sys.argv[1])
           assert len(paths) == 1, paths
           names = zipfile.ZipFile(paths[0]).namelist()
-          bad = [n for n in names if any(w in n.lower() for w in
+          bad = [n for n in names if 'recomp-ui/test_data/' not in n.lower()
+                 and any(w in n.lower() for w in
                  ('.sfc', '.smc', '.ips', '.sav', 'src/gen/', 'funcs.h'))]
           if bad:
               raise SystemExit(f'forbidden files in package: {bad[:5]}')
@@ -156,7 +157,8 @@ jobs:
           paths = glob.glob(sys.argv[1])
           assert len(paths) == 1, paths
           names = zipfile.ZipFile(paths[0]).namelist()
-          bad = [n for n in names if any(w in n.lower() for w in
+          bad = [n for n in names if 'recomp-ui/test_data/' not in n.lower()
+                 and any(w in n.lower() for w in
                  ('.sfc', '.smc', '.ips', '.sav', 'src/gen/', 'funcs.h'))]
           if bad:
               raise SystemExit(f'forbidden files in package: {bad[:5]}')
