@@ -77,6 +77,9 @@ snesrecomp_target_generated_code(CyberKnightSNESRecomp ${CMAKE_SOURCE_DIR}/src/g
 snesrecomp_target_mod_catalog(CyberKnightSNESRecomp ${CMAKE_SOURCE_DIR}/mods/preloaded)
 # Any other directory the game reads exe-relative (a translations/ table, ...)
 # is staged with snesrecomp_target_stage_dir, never with a separate ALL target.
+# translations/ ships only its README; the player supplies the two IPS files.
+snesrecomp_target_stage_dir(CyberKnightSNESRecomp
+    ${CMAKE_SOURCE_DIR}/translations translations)
 
 target_include_directories(CyberKnightSNESRecomp PRIVATE
     ${SNESRECOMP_RUNNER_INCLUDE_DIRS}
