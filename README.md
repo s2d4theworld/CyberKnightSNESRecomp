@@ -32,13 +32,14 @@ Setup:
 2. Extract `cknight.ips` and `cyberknight_addendum_v101.ips` into
    `<exe-dir>/translations/`.
 3. Set `ck_translation.txt` beside the executable to `english` (default
-   `japanese`), or choose TRANSLATION = ENGLISH in the in-game settings menu
+   `japanese`), or choose TRANSLATION in the in-game settings menu
    (Escape), then restart. `CK_TRANSLATION=english` overrides the file.
 
 Both patches apply to the in-memory image at boot, in order, through guarded
-image edits. The Japanese dump stays read-only. The switch applies for the
-whole session; save states store guest state, not ROM text. The setting takes
-effect on the next launch, not live in the menu.
+image edits. The Japanese dump stays read-only. Changing TRANSLATION in the
+settings menu applies immediately: it restores the original image, applies
+the chosen language, and resets the guest while keeping battery SRAM. Game
+progress survives the switch; save states do not match across languages.
 
 Credit:
 - "Cyber Knight" English v1.01 by Aeon Genesis: Gideon Zhi (hacking),

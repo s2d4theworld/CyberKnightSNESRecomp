@@ -15,9 +15,9 @@
  * Each patch applies through the framework's guarded image edit at boot,
  * before frame 1: source verification and changed-span invalidation keep
  * native code for every routine whose bytes do not change. The on-disk ROM
- * stays read-only. The setting takes effect on the next launch, not live in
- * the menu. Both new games and loaded saves use the translated image; save
- * states store guest state, not ROM text.
+ * stays read-only. Changing TRANSLATION in the settings menu restores the
+ * original image, applies the chosen language, and resets the guest while
+ * preserving battery SRAM (save states do not match across languages).
  */
 
 #include "ck_translation.h"
@@ -27,6 +27,7 @@
 #include <string.h>
 
 #include "common_cpu_infra.h"
+#include "common_rtl.h"
 #include "host_main.h"
 #include "host_paths.h"
 #include "program_sources.h"
@@ -42,6 +43,8 @@ static const char *const kChoices[2] = { "JAPANESE", "ENGLISH" };
 
 static int s_choice;   /* 0: original Japanese, 1: English patch */
 static int s_running;  /* value in effect this session */
+static uint8_t *s_orig_image;  /* untouched 1 MiB image, for live restore */
+static size_t s_orig_size;
 
 static void LoadChoice(void)
 {
@@ -66,6 +69,36 @@ static void LoadChoice(void)
 static int OptGet(void *ud) { (void)ud; return s_choice; }
 static int RunGet(void *ud) { (void)ud; return s_running; }
 
+static int ApplyPatchPair(const char *subdir, const char *bare,
+                          size_t header_shift, uint8_t *image, size_t size);
+
+/* Restore the untouched image, then apply the English patch pair if chosen.
+ * Caller performs the guest reset so WRAM/VRAM caches cannot mix languages. */
+static void ApplyLanguage(int english)
+{
+  if (!g_snes || !g_snes->cart || !s_orig_image) return;
+  uint8_t *image = (uint8_t *)g_snes->cart->rom;
+  size_t size = (size_t)g_snes->cart->romImageSize;
+  if (size != s_orig_size) return;
+
+  SnesImageEdit edit;
+  if (!snes_image_edit_begin(&edit, image, size, "ck translation restore")) {
+    fprintf(stderr, "[translation] cannot prepare guarded restore\n");
+    return;
+  }
+  memcpy(edit.data, s_orig_image, size);
+  if (!snes_image_edit_commit(&edit)) {
+    fprintf(stderr, "[translation] guarded restore conflict\n");
+    return;
+  }
+  if (english) {
+    if (ApplyPatchPair(CK_PATCH_BASE, "cknight.ips", 512, image, size))
+      ApplyPatchPair(CK_PATCH_ADDENDUM, "cyberknight_addendum_v101.ips",
+                     0, image, size);
+  }
+  s_running = english;
+}
+
 static void OptSet(void *ud, int value)
 {
   (void)ud;
@@ -80,6 +113,13 @@ static void OptSet(void *ud, int value)
   }
   fprintf(f, "%s\n", kNames[value]);
   fclose(f);
+  /* Live switch: rebuild the image, then reset the guest while keeping
+   * battery SRAM. WRAM/VRAM text caches are cleared by the hard reset.
+   * Save states made in the other language do not match and are not loaded. */
+  ApplyLanguage(value);
+  RtlReset(1);
+  fprintf(stderr, "[translation] live switch to %s; guest reset, SRAM kept\n",
+          kNames[value]);
 }
 
 static size_t ReadU24(const uint8_t *p)
@@ -193,13 +233,22 @@ void CkTranslationOnMachineReady(void)
   LoadChoice();
   s_running = s_choice;
 
-  if (s_choice && g_snes && g_snes->cart) {
-    uint8_t *image = (uint8_t *)g_snes->cart->rom;
+  if (g_snes && g_snes->cart && g_snes->cart->rom && g_snes->cart->romImageSize) {
     size_t size = (size_t)g_snes->cart->romImageSize;
+    s_orig_size = size;
+    s_orig_image = (uint8_t *)malloc(size);
+    if (s_orig_image)
+      memcpy(s_orig_image, g_snes->cart->rom, size);
+    else
+      fprintf(stderr, "[translation] cannot snapshot original image\n");
+  }
+
+  if (s_choice && s_orig_image) {
+    uint8_t *image = (uint8_t *)g_snes->cart->rom;
     /* RHDN 6723 requires the v1.01-patched image; apply in order. */
-    if (ApplyPatchPair(CK_PATCH_BASE, "cknight.ips", 512, image, size))
+    if (ApplyPatchPair(CK_PATCH_BASE, "cknight.ips", 512, image, s_orig_size))
       ApplyPatchPair(CK_PATCH_ADDENDUM, "cyberknight_addendum_v101.ips",
-                     0, image, size);
+                     0, image, s_orig_size);
   }
 
   SnesSettingItem it;
@@ -210,10 +259,11 @@ void CkTranslationOnMachineReady(void)
   it.count = 2;
   it.get = OptGet;
   it.set = OptSet;
-  it.restart = 1;
+  it.restart = 0;
   it.running = RunGet;
   it.help = "JAPANESE (ORIGINAL) OR ENGLISH BY AEON GENESIS + MTEAM "
             "(RHDN 304, 6723). ENGLISH NEEDS BOTH IPS FILES IN "
-            "translations/ BESIDE THE EXE AND TAKES EFFECT NEXT LAUNCH.";
+            "translations/ BESIDE THE EXE. SWITCHING RESETS THE GAME "
+            "AND KEEPS BATTERY SAVE; SAVE STATES DO NOT MATCH.";
   snes_settings_menu_add(&it);
 }

@@ -9,7 +9,8 @@ The game ships without translation data. To play in English:
    (`cyberknight_addendum_v101.zip`, `cyberknight_addendum_v101.ips`).
 3. Put both IPS files in this folder beside the executable.
 4. Set `ck_translation.txt` beside the executable to `english`, or choose
-   TRANSLATION = ENGLISH in the in-game settings menu (Escape), then restart.
+   TRANSLATION in the in-game settings menu (Escape). The switch applies
+   immediately and resets the game; battery SRAM progress is kept.
 
 Credit:
 - "Cyber Knight" English v1.01 by Aeon Genesis: Gideon Zhi (hacking),
