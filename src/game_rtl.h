@@ -9,5 +9,6 @@ void GameDrawPpuFrame(void);
 void GameSessionReset(void);
 
 extern const RtlGameInfo kGameInfo;
+void CkGameInfoUseEnglish(int english);
 
 #endif /* GAME_RTL_H */

@@ -28,6 +28,7 @@
 
 #include "common_cpu_infra.h"
 #include "common_rtl.h"
+#include "game_rtl.h"
 #include "host_main.h"
 #include "host_paths.h"
 #include "program_sources.h"
@@ -97,6 +98,7 @@ static void ApplyLanguage(int english)
                      0, image, size);
   }
   s_running = english;
+  CkGameInfoUseEnglish(english);
 }
 
 static void OptSet(void *ud, int value)
@@ -232,6 +234,7 @@ void CkTranslationOnMachineReady(void)
 {
   LoadChoice();
   s_running = s_choice;
+  CkGameInfoUseEnglish(s_choice);
 
   if (g_snes && g_snes->cart && g_snes->cart->rom && g_snes->cart->romImageSize) {
     size_t size = (size_t)g_snes->cart->romImageSize;
@@ -264,6 +267,6 @@ void CkTranslationOnMachineReady(void)
   it.help = "JAPANESE (ORIGINAL) OR ENGLISH BY AEON GENESIS + MTEAM "
             "(RHDN 304, 6723). ENGLISH NEEDS BOTH IPS FILES IN "
             "translations/ BESIDE THE EXE. SWITCHING RESETS THE GAME "
-            "AND KEEPS BATTERY SAVE; SAVE STATES DO NOT MATCH.";
+            "AND KEEPS BATTERY SAVE; EACH LANGUAGE HAS ITS OWN SAVE STATES.";
   snes_settings_menu_add(&it);
 }

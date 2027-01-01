@@ -39,7 +39,10 @@ Both patches apply to the in-memory image at boot, in order, through guarded
 image edits. The Japanese dump stays read-only. Changing TRANSLATION in the
 settings menu applies immediately: it restores the original image, applies
 the chosen language, and resets the guest while keeping battery SRAM. Game
-progress survives the switch; save states do not match across languages.
+progress survives the switch. Save states use separate sets per language
+(`saves/save1.sav` for Japanese, `saves/save_en1.sav` for English, plus
+matching quick saves), so a state from one language cannot overwrite the
+other. Battery SRAM (`saves/save.srm`) is shared.
 
 Credit:
 - "Cyber Knight" English v1.01 by Aeon Genesis: Gideon Zhi (hacking),

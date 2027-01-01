@@ -85,3 +85,26 @@ const RtlGameInfo kGameInfo = {
     .snapshot_guard_identity = &snes_beam_frame_driver_state_identity,
     .snapshot_preflight = &snes_beam_frame_driver_state_preflight,
 };
+
+/* English keeps its own save-state set: saves/save_en1.sav ... and
+ * saves/save_enquick.sav. The Japanese set stays saves/save1.sav ...
+ * Battery SRAM (saves/save.srm) is shared: it is language-independent. */
+const RtlGameInfo kGameInfoEn = {
+    .title = "cyberknight",
+    .initialize = &GameInitialize,
+    .run_frame = &GameRunOneFrame,
+    .draw_ppu_frame = &GameDrawPpuFrame,
+    .save_name_prefix = "save_en",
+    .session_reset = &GameSessionReset,
+    .hardware_reset = &GameSessionReset,
+    .state_save_extra = &snes_beam_frame_driver_state_save,
+    .state_load_extra = &snes_beam_frame_driver_state_load,
+    .on_state_loaded = &snes_beam_frame_driver_state_loaded,
+    .snapshot_guard_identity = &snes_beam_frame_driver_state_identity,
+    .snapshot_preflight = &snes_beam_frame_driver_state_preflight,
+};
+
+void CkGameInfoUseEnglish(int english)
+{
+  RtlRegisterGame(english ? &kGameInfoEn : &kGameInfo);
+}
