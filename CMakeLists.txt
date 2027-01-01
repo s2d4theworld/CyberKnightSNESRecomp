@@ -81,9 +81,15 @@ snesrecomp_target_mod_catalog(CyberKnightSNESRecomp ${CMAKE_SOURCE_DIR}/mods/pre
 snesrecomp_target_shader_presets(CyberKnightSNESRecomp)
 # Any other directory the game reads exe-relative (a translations/ table, ...)
 # is staged with snesrecomp_target_stage_dir, never with a separate ALL target.
-# translations/ ships only its README; the player supplies the two IPS files.
-snesrecomp_target_stage_dir(CyberKnightSNESRecomp
-    ${CMAKE_SOURCE_DIR}/translations translations)
+# Copy the setup notes without wiping player-supplied IPS files in
+# <exe-dir>/translations/ on rebuild.
+add_custom_command(TARGET CyberKnightSNESRecomp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+        "$<TARGET_FILE_DIR:CyberKnightSNESRecomp>/translations"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/translations/README.md"
+        "$<TARGET_FILE_DIR:CyberKnightSNESRecomp>/translations/README.md"
+    VERBATIM)
 
 target_include_directories(CyberKnightSNESRecomp PRIVATE
     ${SNESRECOMP_RUNNER_INCLUDE_DIRS}
