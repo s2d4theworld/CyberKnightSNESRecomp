@@ -26,3 +26,7 @@
 /input.ini
 
 .DS_Store
+
+# Player-supplied translation patches and switch (never ship)
+/translations/*.ips
+/ck_translation.txt

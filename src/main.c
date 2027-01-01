@@ -28,6 +28,9 @@
 #include "host_main.h"
 #include "game_rtl.h"
 #include "snesrecomp_rom_identity.h"  /* generated from rom_identity.txt */
+#include "ck_translation.h"           /* optional English translation switch */
+
+static void CkOnMachineReady(void) { CkTranslationOnMachineReady(); }
 
 #ifndef __ANDROID__
 #define SDL_MAIN_HANDLED 1
@@ -52,10 +55,18 @@ static const SnesDesktopHostGame kGameHost = {
     .game_id             = SNESRECOMP_ROM_GAME_ID,
     .build_version       = SNES_GAME_VERSION,
     .game_info           = &kGameInfo,
-    .num_players         = 2,
+    .num_players         = 1,
     /* Battery-backed SRAM shows the launcher's SAVES panel. Leave NULL for a
      * title without one. The path is exe-relative. */
     .sram_path           = "saves/save.srm",
+    /* In-game settings menu (Escape) and 4:3 default presentation. */
+    .settings_menu       = 1,
+    .shader_supported         = 1,
+    .display_aspect_supported = 1,
+    .smoothing_supported      = 1,
+    .color_filter_supported   = 1,
+    .settings_preview         = 1,
+    .on_machine_ready         = CkOnMachineReady,
 };
 
 #ifndef __ANDROID__

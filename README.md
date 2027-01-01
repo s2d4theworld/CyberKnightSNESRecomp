@@ -18,6 +18,35 @@ routes are still to do.
 
 Ships with original 4:3 presentation and every visual tweak off by default.
 
+## Optional English translation (config switch)
+
+The port supports "Cyber Knight" English v1.01 by Aeon Genesis (RHDN 304)
+plus the mteam addendum v1.01 by mziab (RHDN 6723). The player supplies both
+IPS files; no translation data enters the repository or a release.
+
+Setup:
+1. Download `cknight.zip` from
+   <https://www.romhacking.net/translations/304/> and
+   `cyberknight_addendum_v101.zip` from
+   <https://www.romhacking.net/translations/6723/>.
+2. Extract `cknight.ips` and `cyberknight_addendum_v101.ips` into
+   `<exe-dir>/translations/`.
+3. Set `ck_translation.txt` beside the executable to `english` (default
+   `japanese`), or choose TRANSLATION = ENGLISH in the in-game settings menu
+   (Escape), then restart. `CK_TRANSLATION=english` overrides the file.
+
+Both patches apply to the in-memory image at boot, in order, through guarded
+image edits. The Japanese dump stays read-only. The switch applies for the
+whole session; save states store guest state, not ROM text. The setting takes
+effect on the next launch, not live in the menu.
+
+Credit:
+- "Cyber Knight" English v1.01 by Aeon Genesis: Gideon Zhi (hacking),
+  Sogabe (translation), Cidolfas (script editing), Taskforce (script dumper),
+  <https://www.romhacking.net/translations/304/>.
+- Addendum v1.01 by mteam / mziab,
+  <https://www.romhacking.net/translations/6723/>.
+
 ## ROM identity
 
 | | |
