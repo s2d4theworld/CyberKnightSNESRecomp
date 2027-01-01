@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "CyberKnightSNESRecomp",
+  "system": "SNES",
+  "type": "recomp",
+  "toolchain": "snesrecomp",
+  "status": "exploring",
+  "project": "CyberknightsnesrecompSNESRecomp",
+  "original": {
+    "region": "JPN",
+    "sha1": "1f3ec78d4648ea535027cdefde63429a193d25fd"
+  }
+}
