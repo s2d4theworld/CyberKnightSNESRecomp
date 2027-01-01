@@ -72,7 +72,7 @@ void GameSessionReset(void)
 }
 
 const RtlGameInfo kGameInfo = {
-    .title = "cyberknightsnesrecomp",
+    .title = "cyberknight",
     .initialize = &GameInitialize,
     .run_frame = &GameRunOneFrame,
     .draw_ppu_frame = &GameDrawPpuFrame,

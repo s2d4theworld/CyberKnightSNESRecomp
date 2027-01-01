@@ -43,8 +43,8 @@
 #endif
 
 static const SnesDesktopHostGame kGameHost = {
-    .display_name        = "CyberKnightSNESRecomp",
-    .window_title        = "CyberKnightSNESRecomp",
+    .display_name        = "cyberknight",
+    .window_title        = "Cyber Knight",
     .region              = SNESRECOMP_ROM_REGION,
     .rom_file            = SNESRECOMP_ROM_FILE,
     .expected_sha256_hex = SNESRECOMP_ROM_EXPECTED_SHA256,

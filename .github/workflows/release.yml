@@ -70,7 +70,7 @@ permissions:
   contents: read
 
 env:
-  EXE_NAME: CyberknightsnesrecompSNESRecomp
+  EXE_NAME: CyberKnightSNESRecomp
   ZIP_PREFIX: cyberknight
 
 jobs:

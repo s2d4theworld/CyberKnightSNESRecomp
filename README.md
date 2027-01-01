@@ -1,9 +1,7 @@
-# CyberKnightSNESRecomp Recomp
+# Cyber Knight Recomp
 
-A native recompilation of **CyberKnightSNESRecomp** (JPN), built on
-[snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
-
-Native SNES recompilation of Cyber Knight (1992, Japan)
+A native recompilation of **Cyber Knight** (1992, Japan-only) by Group SNE /
+Tonkin House, built on [snesrecomp](https://github.com/RetroPortingToolKit/snesrecomp).
 
 
 
@@ -13,10 +11,12 @@ Native SNES recompilation of Cyber Knight (1992, Japan)
 
 ## Status
 
-Scaffolded on 2027-01-01 — **not yet a working port.** The layout, build,
-regeneration pipeline, CI, and packaging are wired up; the game does not run
-until the host work in `src/game_rtl.c` is done. See
-[Porting from here](#porting-from-here).
+Boot gate passed on 2027-01-01: 600 frames unpaced, 0 dispatch misses,
+copyright and staff-roll screens render cleanly. Native share is 0.0152% at
+this initial static seed (10 AOT variants); run-based seeding and gameplay
+routes are still to do.
+
+Ships with original 4:3 presentation and every visual tweak off by default.
 
 ## ROM identity
 
@@ -56,8 +56,8 @@ both from ever being committed.
 ## Run
 
 ```sh
-./build/CyberknightsnesrecompSNESRecomp                     # launcher picks the ROM
-./build/CyberknightsnesrecompSNESRecomp /path/to/cyberknight.sfc # or name it and skip the launcher
+./build/CyberKnightSNESRecomp                     # launcher picks the ROM
+./build/CyberKnightSNESRecomp /path/to/cyberknight.sfc # or name it and skip the launcher
 ```
 
 With no ROM on the command line the build opens the recomp-ui launcher: a ROM

@@ -62,9 +62,9 @@ exec bash "$IMPL" \
   --runtime-dir mods \
   --build-dir "$BUILD_DIR" \
   --artifact "$PLATFORM" \
-  --exe-name CyberknightsnesrecompSNESRecomp \
+  --exe-name CyberKnightSNESRecomp \
   --zip-prefix cyberknight \
-  --display-name "CyberKnightSNESRecomp" \
+  --display-name "cyberknight" \
   --rom-hint "$ROM_FILE" \
   --rom-sha256 "$ROM_SHA256" \
   --rom-crc32 "$ROM_CRC32" \

@@ -1,4 +1,4 @@
-# ROM identity for CyberKnightSNESRecomp — the single source of truth.
+# ROM identity for Cyber Knight — the single source of truth.
 #
 # Read by three consumers, so a revision change is made once, here:
 #   - the build   (CMake generates snesrecomp_rom_identity.h from this file)
@@ -9,7 +9,7 @@
 # quoted. Leaving a digest empty means the build cannot verify a ROM it is
 # handed — it will say so rather than accept it.
 
-display_name    = CyberKnightSNESRecomp
+display_name    = cyberknight
 rom_file        = cyberknight.sfc
 # Every digest of the bare image (copier header stripped), so the Retro
 # catalog can take a submission's identity from this file rather than ask
@@ -23,4 +23,4 @@ mapping         = lorom
 region          = JPN
 # What a mod package's [[target]] game_id must name to apply to this title
 # (snesrecomp/docs/MOD_PACKAGES.md). Stable across revisions on purpose.
-game_id         = cyberknightsnesrecomp-jpn
+game_id         = cyberknight-jpn
