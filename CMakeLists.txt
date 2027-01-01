@@ -75,6 +75,10 @@ snesrecomp_target_generated_code(CyberKnightSNESRecomp ${CMAKE_SOURCE_DIR}/src/g
 # it is now also enforced: a project with packages that never calls this fails
 # to configure.
 snesrecomp_target_mod_catalog(CyberKnightSNESRecomp ${CMAKE_SOURCE_DIR}/mods/preloaded)
+# Shader presets (CRT-soft, HQ2x/3x/4x, xBRZ) staged in assets/shaders;
+# chosen in the settings menu (Escape) or config.ini [Graphics] Shader.
+# Empty Shader = the original picture, no filter.
+snesrecomp_target_shader_presets(CyberKnightSNESRecomp)
 # Any other directory the game reads exe-relative (a translations/ table, ...)
 # is staged with snesrecomp_target_stage_dir, never with a separate ALL target.
 # translations/ ships only its README; the player supplies the two IPS files.
